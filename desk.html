@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical Interview Resources</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+  <style>
+  
+ * {
+  font-family: "Sora", sans-serif;
+ 
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #222;
+}
+
+
+    body {
+      font-family: "Sora", sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fff;
+      color: #333;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      border-bottom: 0px solid #ddd;
+      position: relative;
+    }
+
+    nav img {
+      height: 80px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+    }
+
+    .auth-buttons button {
+      margin-left: 10px;
+      padding: 6px 12px;
+      border: 1px solid #000;
+      background: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .auth-buttons .signup {
+      background-color: #000;
+      color: #fff;
+    }
+
+    .menu-icon {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-icon div {
+      width: 25px;
+      height: 3px;
+      background-color: #333;
+      margin: 4px 0;
+    }
+
+    .dropdown {
+      display: none;
+      flex-direction: column;
+      background-color: #fff;
+      position: absolute;
+      top: 70px;
+      right: 20px;
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .dropdown a {
+      padding: 10px 0;
+      text-decoration: none;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dropdown a img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+    }
+
+    input[type="checkbox"] {
+      display: none;
+    }
+
+    input[type="checkbox"]:checked ~ .dropdown {
+      display: flex;
+    }
+
+    /* ===== SECTION ===== */
+    .section {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .section h2 {
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+
+    .section p {
+      color: #777;
+      margin-bottom: 20px;
+    }
+
+    .search-bar {
+      display: inline-block;
+      background: #f3f3f3;
+      border-radius: 25px;
+      padding: 12px 20px;
+      width: 320px;
+      border: 1px solid #ddd;
+      font-size: 14px;
+    }
+
+    /* ===== CARDS ===== */
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 20px;
+      width: 300px;
+      transition: 0.2s ease-in-out;
+    }
+
+    .card:hover {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .easy {
+      background-color: #2f80ed;
+    }
+
+    .medium {
+      background-color: #f2994a;
+    }
+
+    .hard {
+      background-color: #27ae60;
+    }
+
+    .topic {
+      font-size: 12px;
+      color: #777;
+      text-transform: uppercase;
+    }
+
+    .title {
+      font-weight: bold;
+      margin: 10px 0 5px;
+    }
+
+    .desc {
+      font-size: 13px;
+      color: #777;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .auth-buttons {
+        display: none;
+      }
+
+      .menu-icon {
+        display: flex;
+      }
+
+      .card-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .search-bar {
+        width: 80%;
+      }
+    }
+
+    /* ===== SECURITY SECTION ===== */
+    .security-section {
+      background-color: #fafbfc;
+      padding: 60px 20px;
+      margin-top: 80px;
+    }
+
+    .security-container {
+      max-width: 1100px;
+      margin: auto;
+      text-align: left;
+    }
+
+    .security-container h2 {
+      font-size: 1.8rem;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+
+    .security-container p {
+      color: #555;
+      margin-bottom: 40px;
+    }
+
+    .security-layout {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      gap: 18px; /* smaller gap */
+      flex-wrap: wrap;
+    }
+
+    .security-left {
+      display: flex;
+      flex-direction: row;
+      gap: 18px; /* smaller gap between Security + Compliances */
+      flex: 2;
+    }
+
+    .security-right {
+      display: flex;
+      flex-direction: column;
+      gap: 18px; /* small gap between Startups + Enterprises */
+      flex: 1;
+    }
+
+    .security-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      padding: 20px;
+      max-width: 250px;
+      transition: transform 0.2s ease;
+      position: relative;
+    }
+
+    .security-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .security-card h3 {
+      margin-bottom: 10px;
+      color: #000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+    }
+
+    .security-card p{
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .arrow {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+      font-size: 1.2rem;
+      color: #000;
+    }
+
+    @media (max-width: 768px) {
+      .security-layout {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    /* ===== TESTIMONIAL ===== */
+    .testimonial-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .testimonial-wrapper {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 40px;
+      max-width: 1000px;
+    }
+
+    .testimonial-video img {
+      width: 640px;
+      height: auto;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .testimonial-content {
+      max-width: 450px;
+    }
+
+    @media (max-width: 768px) {
+      .testimonial-wrapper {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .testimonial-video img {
+        width: 320px;
+      }
+    }
+
+    /* ===== EXPLORE ===== */
+    .explore-section {
+      background: #fff;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .explore-section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 40px;
+    }
+
+    .explore-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      justify-items: center;
+    }
+
+    .explore-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+      padding: 20px;
+      max-width: 300px;
+      text-align: left;
+      transition: transform 0.2s ease;
+    }
+
+    .explore-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .explore-card img {
+      width: 100%;
+      height: 160px;
+      border-radius: 8px;
+      object-fit: cover;
+      margin-bottom: 12px;
+    }
+
+    .explore-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .explore-card p {
+      color: #555;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .explore-card a {
+      color: #0056ff;
+      font-weight: 500;
+      text-decoration: none;
+    }
+	
+	
+	/* FAQ Section */
+.faq-section {
+  background-color: #fbeff0;
+  padding: 100px 80px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.faq-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 60px;
+}
+
+.faq-left {
+  flex: 1;
+  min-width: 250px;
+}
+
+.faq-left h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.faq-left p {
+  color: #666;
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+.faq-contact p {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.faq-contact a {
+  color: #1a56db;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.faq-contact i {
+  margin-right: 6px;
+}
+
+.faq-right {
+  flex: 1.5;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.faq-item {
+  border-bottom: 1px solid #999;
+  padding-bottom: 15px;
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.faq-question span {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.faq-question i {
+  font-size: 16px;
+}
+
+/* Footer Section */
+.footer-section {
+  background-color: #1d1d1d;
+  color: #fff;
+  padding: 100px 80px 40px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 60px;
+}
+
+.footer-logo {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.footer-socials a {
+  color: #bdbdbd;
+  margin-right: 15px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-subscribe {
+  margin-top: 30px;
+}
+
+.footer-highlight {
+  color: #f8d35e;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.footer-input {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #777;
+  width: 280px;
+  justify-content: space-between;
+}
+
+.footer-input input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  padding: 8px 0;
+  font-size: 14px;
+  width: 100%;
+}
+
+.footer-input i {
+  color: #f8d35e;
+  cursor: pointer;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 60px;
+}
+
+.footer-links h4 {
+  font-size: 14px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin: 6px 0;
+}
+
+.footer-links a {
+  color: #bdbdbd;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.footer-links a:hover {
+  color: #fff;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 60px;
+  border-top: 1px solid #333;
+  padding-top: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-legal a {
+  color: #bdbdbd;
+  margin-left: 20px;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.footer-legal a:hover {
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .faq-section {
+    padding: 60px 20px;
+  }
+
+  .faq-container {
+    flex-direction: column;
+  }
+
+  .footer-section {
+    padding: 60px 20px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-input {
+    width: 100%;
+  }
+}
+
+
+
+  </style>
+</head>
+
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <img src="https://www.titancapital.vc/wp-content/uploads/2021/12/intervue-company-1.png" alt="logo" />
+
+    <div class="nav-links">
+      <a href="#">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1mbS9s1Gab74WNQ3_-V0vjOjWGZW-OKViHkxIPQf2H7FJWYgujtdedb5h0kFObhKc6gM&usqp=CAU" alt="icon" />
+        Become an Interviewer ↗
+      </a>
+      <a href="#">Features</a>
+      <a href="#">Pricing</a>
+      <a href="#">Start a Trial</a>
+      <div class="auth-buttons">
+        <button>Login</button>
+        <button class="signup">Signup</button>
+      </div>
+    </div>
+
+    <!-- Dropdown for mobile -->
+    <label for="menu-toggle" class="menu-icon">
+      <div></div>
+      <div></div>
+      <div></div>
+    </label>
+    <input type="checkbox" id="menu-toggle" />
+    <div class="dropdown">
+      <a href="#">Become an Interviewer ↗</a>
+      <a href="#">Features</a>
+      <a href="#">Pricing</a>
+      <a href="#">Start a Trial</a>
+      <a href="#">Login</a>
+      <a href="#">Signup</a>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN SECTION ===== -->
+  <section class="section">
+  <h2>Technical Interview Resources</h2>
+  <p>Find all the technical interview resources here</p>
+
+  <div class="search-container">
+ 
+  
+    <input type="text" placeholder="Search for resource here" class="search-bar" />
+    
+  </div>
+</section>
+
+  <!-- ===== CARDS ===== -->
+  <div class="card-container">
+   <div class="card">
+      <div class="card-header">
+        <span class="tag easy">Easy</span>
+        <span class="topic">DATA STRUCTURES & ALGORITHMS</span>
+      </div>
+      <div class="title">Design a Free Food App</div>
+      <div class="desc">We created this guide after speaking with our community of interviewers, which includes over 100 current and former Amazon engineers, as well as our corpus of mock interviews</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="tag medium">Medium</span>
+        <span class="topic">DATA STRUCTURES & ALGORITHMS</span>
+      </div>
+      <div class="title">Design a Free Food App</div>
+      <div class="desc">We created this guide after speaking with our community of interviewers, which includes over 100 current and former Amazon engineers, as well as our corpus of mock interviews</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="tag hard">Hard</span>
+        <span class="topic">DATA STRUCTURES & ALGORITHMS</span>
+      </div>
+      <div class="title">Design a Free Food App</div>
+      <div class="desc">We created this guide after speaking with our community of interviewers, which includes over 100 current and former Amazon engineers, as well as our corpus of mock interviews</div>
+    </div>
+
+    <!-- repeat 9 more -->
+    <div class="card">
+      <div class="card-header">
+        <span class="tag easy">Easy</span>
+        <span class="topic">DATA STRUCTURES & ALGORITHMS</span>
+      </div>
+      <div class="title">Design a Free Food App</div>
+      <div class="desc">We created this guide after speaking with our community of interviewers, which includes over 100 current and former Amazon engineers, as well as our corpus of mock interviews</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="tag medium">Medium</span>
+        <span class="topic">DATA STRUCTURES & ALGORITHMS</span>
+      </div>
+      <div class="title">Design a Free Food App</div>
+      <div class="desc">We created this guide after speaking with our community of interviewers, which includes over 100 current and former Amazon engineers, as well as our corpus of mock interviews</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="tag hard">Hard</span>
+        <span class="topic">DATA STRUCTURES & ALGORITHMS</span>
+      </div>
+      <div class="title">Design a Free Food App</div>
+      <div class="desc">We created this guide after speaking with our community of interviewers, which includes over 100 current and former Amazon engineers, as well as our corpus of mock interviews</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="tag easy">Easy</span>
+        <span class="topic">DATA STRUCTURES & ALGORITHMS</span>
+      </div>
+      <div class="title">Design a Free Food App</div>
+      <div class="desc">We created this guide after speaking with our community of interviewers, which includes over 100 current and former Amazon engineers, as well as our corpus of mock interviews</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="tag medium">Medium</span>
+        <span class="topic">DATA STRUCTURES & ALGORITHMS</span>
+      </div>
+      <div class="title">Design a Free Food App</div>
+      <div class="desc">We created this guide after speaking with our community of interviewers, which includes over 100 current and former Amazon engineers, as well as our corpus of mock interviews</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="tag hard">Hard</span>
+        <span class="topic">DATA STRUCTURES & ALGORITHMS</span>
+      </div>
+      <div class="title">Design a Free Food App</div>
+      <div class="desc">We created this guide after speaking with our community of interviewers, which includes over 100 current and former Amazon engineers, as well as our corpus of mock interviews</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="tag easy">Easy</span>
+        <span class="topic">DATA STRUCTURES & ALGORITHMS</span>
+      </div>
+      <div class="title">Design a Free Food App</div>
+      <div class="desc">We created this guide after speaking with our community of interviewers, which includes over 100 current and former Amazon engineers, as well as our corpus of mock interviews</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="tag medium">Medium</span>
+        <span class="topic">DATA STRUCTURES & ALGORITHMS</span>
+      </div>
+      <div class="title">Design a Free Food App</div>
+      <div class="desc">We created this guide after speaking with our community of interviewers, which includes over 100 current and former Amazon engineers, as well as our corpus of mock interviews</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="tag hard">Hard</span>
+        <span class="topic">DATA STRUCTURES & ALGORITHMS</span>
+      </div>
+      <div class="title">Design a Free Food App</div>
+      <div class="desc">We created this guide after speaking with our community of interviewers, which includes over 100 current and former Amazon engineers, as well as our corpus of mock interviews</div>
+    </div>
+  </div>
+
+  <!-- ===== SECURITY SECTION ===== -->
+  <section class="security-section">
+    <div class="security-container">
+      <h2>Security is our top priority</h2>
+      <p>Intervue serves startups to fortune 500 companies with 
+	       enterprise-grade security baked in by design</p>
+
+      <div class="security-layout">
+        <div class="security-left">
+          <div class="security-card">
+            <h3><i class="fa-solid fa-key"></i> Security</h3>
+            <p>Protecting your data at every layer is fundamental to how Intervue works.</p>
+            <div class="arrow">→</div>
+          </div>
+          <div class="security-card">
+            <h3><i class="fa-solid fa-layer-group"></i> Compliances</h3>
+            <p>Enterprise-grade compliance commitments where we have established controls.</p>
+            <div class="arrow">→</div>
+          </div>
+        </div>
+
+        <div class="security-right">
+          <div class="security-card">
+            <h3><i class="fa-solid fa-rocket"></i> Intervue for Startups</h3>
+           
+            <div class="arrow">→</div>
+          </div>
+          <div class="security-card">
+            <h3><i class="fa-solid fa-globe"></i> Intervue for Enterprises</h3>
+           
+            <div class="arrow">→</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIAL ===== -->
+  <section class="testimonial-section">
+    <div class="testimonial-wrapper">
+      <div class="testimonial-video">
+        <img src="https://i.ibb.co/qL9b9nVy/Screenshot-2025-10-31-001208.png" alt="Niket Gupta" />
+      </div>
+      <div class="testimonial-content">
+        <p>After interviewing candidates on Intervue, we were able to convert at least 5% of people from our application base to hires.</p>
+        <h4>Niket Gupta</h4>
+        <p class="position">Group head of talent acquisition, Yubi</p>
+        <a href="#">See more customer stories →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPLORE SECTION ===== -->
+  <section class="explore-section">
+    <h2>Explore more products on Intervue</h2>
+    <div class="explore-cards">
+      <div class="explore-card">
+        <img src="https://i.ibb.co/xtgvH14g/Screenshot-2025-10-31-001319.png" alt="On-demand" />
+        <h3>On-demand</h3>
+        <p>Save 90% of engineering & recruitment bandwidth, outsource candidate interviews to us.</p>
+        <a href="#">Know more →</a>
+      </div>
+      <div class="explore-card">
+        <img src="https://i.ibb.co/Kzh7tV2G/Screenshot-2025-10-31-001420.png" alt="Live interviews" />
+        <h3>Live interviews</h3>
+        <p>Assess candidates in real-time with our live coding environment & video calls.</p>
+        <a href="#">Know more →</a>
+      </div>
+      <div class="explore-card">
+        <img src="https://i.ibb.co/GfqKbkJ3/Screenshot-2025-10-31-001511.png" alt="Assessments" />
+        <h3>Assessments</h3>
+        <p>Share assessments across batches with MCQ, Programming and Subjective questions.</p>
+        <a href="#">Know more →</a>
+      </div>
+    </div>
+  </section>
+  
+  
+ <!-- FAQ Section -->
+<section class="faq-section">
+  <div class="faq-container">
+    <div class="faq-left">
+      <h2>FAQs</h2>
+      <p>Here are frequently asked questions to clear all your doubts.</p>
+      <div class="faq-contact">
+        <p>Still have doubts?</p>
+        <a href="#"><i class="fa-solid fa-phone"></i> Talk to our representative</a>
+      </div>
+    </div>
+
+    <div class="faq-right">
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>How do I schedule an interview?</span>
+          <i class="fa-solid fa-plus"></i>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Will I be charged per interview?</span>
+          <i class="fa-solid fa-plus"></i>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Can I get a trial for On-demand interviews?</span>
+          <i class="fa-solid fa-plus"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer Section -->
+<footer class="footer-section">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h2 class="footer-logo">Intervue</h2>
+        <div class="footer-socials">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">Pinterest</a>
+        </div>
+        <div class="footer-subscribe">
+          <p class="footer-highlight">Hire better & faster</p>
+          <div class="footer-input">
+            <input type="email" placeholder="Enter your email address" />
+            <i class="fa-solid fa-arrow-up-right"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">So gehts</a></li>
+            <li><a href="#">Erfahrung</a></li>
+            <li><a href="#">Aligner</a></li>
+            <li><a href="#">Preise</a></li>
+            <li><a href="#">Standorte</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Lift Media</a></li>
+            <li><a href="#">Offene Stellen</a></li>
+            <li><a href="#">Presse kit</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#">Gratis Termin</a></li>
+            <li><a href="#">Freunde einladen</a></li>
+            <li><a href="#">Patienteninforma</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Lift Media</a></li>
+            <li><a href="#">Offene Stellen</a></li>
+            <li><a href="#">Presse kit</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Intervue. Crafted by Mohith Pogiri.</p>
+      <div class="footer-legal">
+        <a href="#">Datenschutz</a>
+        <a href="#">Impressum</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">AGBs</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>
